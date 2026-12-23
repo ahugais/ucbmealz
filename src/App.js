@@ -40,7 +40,6 @@ function App() {
     selectedData.protein = protein;
     selectedData.fats = fats;
 
-    console.log('Selected Data:', selectedData); // For debugging
     setGenerateMeal(true);
     // Clear all selections after generating the meal
     setClearSelections(true);

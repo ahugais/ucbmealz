@@ -44,10 +44,11 @@ function SelectionPanel({
     if (title === 'Dining Halls') {
       onChange && onChange(updatedOptions); // Pass the updated array to the App component
     } else if (title === 'Dietary Restriction') {
+      // Both columns share one list, so pass on only the options of the column that changed
       if (type === 'includes') {
-        onChangeIncludes && onChangeIncludes(updatedOptions);
+        onChangeIncludes && onChangeIncludes(updatedOptions.filter((item) => options.includes(item)));
       } else {
-        onChangeExcludes && onChangeExcludes(updatedOptions);
+        onChangeExcludes && onChangeExcludes(updatedOptions.filter((item) => excludes.includes(item)));
       }
     } else {
       onChange && onChange(updatedOptions[0]); // For single select options like 'Meal'

@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import './RecommendedMeal.js';
-const { mealPlan } = require('../gemini_api.js');
+import { mealPlan } from '../gemini_api';
+import { selectedData } from '../data';
 
 function RecommendedMeal({ generateMeal }) {
   const [meal, setMeal] = useState('Meal will be generated here when button is clicked!');
@@ -20,7 +20,7 @@ function RecommendedMeal({ generateMeal }) {
       if (!process.env.REACT_APP_API_KEY) { // checks if api key exists
         throw new Error("API key not found in browser environment");
       }
-      const result = await mealPlan(); // result is declared with generate text
+      const result = await mealPlan(selectedData); // result is declared with generate text
       setMeal(result); // sets meal variable to result
       setError(null);
     } catch (error) { // error checking if fetching was unsuccessful
