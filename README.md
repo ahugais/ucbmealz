@@ -1,70 +1,43 @@
-# Getting Started with Create React App
+# UCBMealz
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Meal picks from UC Berkeley's dining halls. Choose a dining hall, a meal, what you do and don't eat, and roughly how much, and it puts a plate together from the menu.
 
-## Available Scripts
+## How it works
 
-In the project directory, you can run:
+1. `scraping/dining_menu_scrape.js` reads the [Berkeley Dining menus](https://dining.berkeley.edu/menus/) and saves every dish, with its labels and nutrition, to `src/meal_data.json`.
+2. The page keeps only the dishes that match your choices (`src/mealPrompt.js`).
+3. Gemini puts a meal together from what is left (`src/gemini_api.js`).
 
-### `npm start`
+The menu in the repository is a snapshot from November 2024. Run the scraper for a newer one.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Run it
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+You need Node.js and a [Gemini API key](https://aistudio.google.com/apikey).
 
-### `npm test`
+```bash
+npm install
+echo "REACT_APP_API_KEY=your-key" > .env
+npm start
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The key ends up in the page itself, so keep this on your own computer. Putting it online needs a small server that holds the key.
 
-### `npm run build`
+## Update the menu
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+You need Chrome. Run this from the project folder:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+node scraping/dining_menu_scrape.js
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+It scrapes once right away, then again every night at 12:01 AM until you stop it.
 
-### `npm run eject`
+## Tests
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm test
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Allergies
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The labels come from the dining hall website and can be missing or out of date. If you have an allergy, check with the dining hall.
